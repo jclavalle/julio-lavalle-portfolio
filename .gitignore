@@ -27,3 +27,6 @@ yarn-error.log*
 # Podcast transcripts for the methodology map (third-party content, local only)
 .methodology-inbox/
 __pycache__/
+
+# Weekly fintech digests and state (third-party content, local only)
+.fintech-inbox/

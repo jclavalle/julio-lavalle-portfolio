@@ -1,0 +1,424 @@
+{
+  "_about": "Sources and topics for the weekly LatAm fintech run. All topics weigh the same. Edit freely: add a feed, a podcast or a keyword and the next run picks it up. Keywords match whole words; end one with * to match any word starting with it (regulat* → regulation, regulatory). Capitalised keywords are case-sensitive (or ALL CAPS).",
+  "weekly_picks": {
+    "podcasts": 2,
+    "articles": 5,
+    "max_articles_per_source": 2
+  },
+  "latam_terms": [
+    "Brasil",
+    "Brazil",
+    "brasileir*",
+    "México",
+    "Mexico",
+    "mexican*",
+    "Colombia",
+    "colombian*",
+    "Argentina",
+    "Chile",
+    "Perú",
+    "Peru",
+    "Uruguay",
+    "LatAm",
+    "Latam",
+    "LATAM",
+    "América Latina",
+    "Latin America",
+    "Latinoamérica*",
+    "Pix",
+    "Banco Central do Brasil",
+    "Banxico",
+    "CNBV"
+  ],
+  "topics": {
+    "SME ERP": [
+      "ERP",
+      "sistema de gestão",
+      "software de gestão",
+      "software de gestión",
+      "Conta Azul",
+      "Omie",
+      "Bling",
+      "Alegra",
+      "Siigo",
+      "Contpaqi",
+      "Bind ERP",
+      "QuickBooks",
+      "Xero",
+      "NetSuite",
+      "TOTVS",
+      "Nuvemshop",
+      "Tiendanube"
+    ],
+    "BFM · Business Financial Management": [
+      "business financial management",
+      "BFM",
+      "gestão financeira",
+      "gestión financiera",
+      "fluxo de caixa",
+      "flujo de caja",
+      "cash flow",
+      "cash management",
+      "tesouraria",
+      "tesorería",
+      "treasury",
+      "conciliação",
+      "conciliación",
+      "reconciliation",
+      "contas a pagar",
+      "cuentas por pagar",
+      "accounts payable",
+      "accounts receivable",
+      "spend management",
+      "expense management",
+      "reconcilia*"
+    ],
+    "E-invoicing and tax compliance": [
+      "e-invoic*",
+      "einvoic*",
+      "nota fiscal",
+      "NF-e",
+      "NFS-e",
+      "NFe",
+      "factura electrónica",
+      "facturación electrónica",
+      "CFDI",
+      "DIAN",
+      "split payment",
+      "reforma tributária",
+      "reforma tributaria",
+      "IBS",
+      "CBS",
+      "tax compliance",
+      "compliance fiscal",
+      "cumplimiento fiscal",
+      "Receita Federal",
+      "SEFAZ"
+    ],
+    "Payments and collections": [
+      "cobrança",
+      "cobranza",
+      "collections",
+      "boleto",
+      "recebíveis",
+      "receivables",
+      "acquiring",
+      "adquirência",
+      "adquirente",
+      "payment link",
+      "link de pagamento",
+      "link de pago",
+      "payouts",
+      "cross-border",
+      "remessa*",
+      "remesa*",
+      "remittance*",
+      "B2B payments",
+      "pagos B2B"
+    ],
+    "Retail POS": [
+      "POS",
+      "maquininha",
+      "point of sale",
+      "point-of-sale",
+      "punto de venta",
+      "SoftPOS",
+      "tap to pay",
+      "Tap to Phone",
+      "Stone",
+      "PagBank",
+      "PagSeguro",
+      "Cielo",
+      "Getnet",
+      "Clip",
+      "Mercado Pago Point",
+      "SumUp"
+    ],
+    "Embedded credit": [
+      "embedded credit",
+      "embedded lending",
+      "embedded finance",
+      "finanças embutidas",
+      "finanzas embebidas",
+      "crédito embutido",
+      "capital de giro",
+      "capital de trabajo",
+      "working capital",
+      "antecipação",
+      "anticipo",
+      "factoring",
+      "BNPL",
+      "buy now, pay later",
+      "revenue-based",
+      "SME lending",
+      "crédito PME",
+      "crédito para PyMEs",
+      "crédito para pymes"
+    ],
+    "Payments & Pix/UPI": [
+      "Pix",
+      "UPI",
+      "instant payment",
+      "pagamento instantâneo",
+      "pagos instantáneos",
+      "real-time payment",
+      "Bre-B",
+      "CoDi",
+      "SPEI",
+      "DiMo",
+      "NPCI",
+      "FedNow"
+    ],
+    "Credit & neobanks": [
+      "neobank*",
+      "neobanco*",
+      "banco digital",
+      "digital bank",
+      "challenger bank",
+      "Nubank",
+      "Mercado Pago",
+      "Banco Inter",
+      "PicPay",
+      "Ualá",
+      "Revolut",
+      "Klar",
+      "Stori",
+      "Nequi",
+      "credit card",
+      "cartão de crédito",
+      "tarjeta de crédito",
+      "lending",
+      "consumer credit",
+      "crédito consignado"
+    ],
+    "Open Finance & regulation": [
+      "open finance",
+      "open banking",
+      "Banco Central",
+      "BCB",
+      "Banxico",
+      "CNBV",
+      "Superintendencia Financiera",
+      "regulat*",
+      "regulação",
+      "regulación",
+      "regulador",
+      "licença",
+      "licencia",
+      "Drex",
+      "CBDC",
+      "resolução",
+      "fintech law",
+      "Ley Fintech",
+      "CFPB",
+      "RBI"
+    ],
+    "Stablecoins & crypto rails": [
+      "stablecoin*",
+      "USDT",
+      "USDC",
+      "Tether",
+      "crypto",
+      "cripto",
+      "tokeniz*",
+      "tokenis*",
+      "on-chain",
+      "blockchain",
+      "Bitcoin",
+      "VASP",
+      "digital asset",
+      "ativos virtuais",
+      "activos virtuales"
+    ]
+  },
+  "podcasts": [
+    {
+      "name": "Let's Money",
+      "lang": "pt",
+      "feed": "https://feeds.transistor.fm/lets-money-podcast",
+      "spotify": "Let's Money",
+      "spotify_ids": [
+        "3soOaNFNmLLrKefya47bmU",
+        "72hh5IZ7yE2jW01lAdKa3r",
+        "22Fds01utIVoThasmb5CN1",
+        "5DtSz7rIvk3LwOUnHjcF9M",
+        "3xdTGNyxbQsn4Ce4jvj0FD",
+        "7dBIWzv8LJK8OATzXRhEzi"
+      ]
+    },
+    {
+      "name": "Fintech Talks",
+      "lang": "pt",
+      "feed": "https://anchor.fm/s/236ac8e0/podcast/rss",
+      "spotify": "Fintech Talks - Podcast",
+      "spotify_ids": [
+        "2AVngeMgLIO7r8cqwGYBPY"
+      ]
+    },
+    {
+      "name": "Fintech Bar",
+      "lang": "es",
+      "feed": "https://anchor.fm/s/fb6cbbe0/podcast/rss",
+      "spotify": "Fintech Bar",
+      "spotify_ids": [
+        "0crJVPkROzfTKsGcvd4rvS"
+      ]
+    },
+    {
+      "name": "Fintech Talks by Colombia Fintech",
+      "lang": "es",
+      "feed": "https://www.spreaker.com/show/4119238/episodes/feed",
+      "spotify": "Fintech Talks by Colombia Fintech",
+      "spotify_ids": [
+        "6dYPsEh4mv7rWBida5GZks"
+      ]
+    },
+    {
+      "name": "Purpose Driven FinTech en Español",
+      "lang": "es",
+      "feed": "https://feeds.captivate.fm/purpose-driven-fintech-espanol/",
+      "spotify": "Purpose Driven FinTech en Español",
+      "spotify_ids": [
+        "0Zn0UvHlLJE1wCp97wxMIU"
+      ]
+    },
+    {
+      "name": "Fintech Insider",
+      "lang": "en",
+      "feed": "https://feeds.megaphone.fm/FS9665566819",
+      "spotify": "Fintech Insider Podcast by 11:FS",
+      "spotify_ids": [
+        "1rlLsh2Ekm1fOQJWvp0uIi"
+      ]
+    },
+    {
+      "name": "Fintech Takes",
+      "lang": "en",
+      "feed": "https://feeds.megaphone.fm/fintech-takes",
+      "spotify": "Fintech Takes",
+      "spotify_ids": [
+        "5dtIdS5qh3iOZhznxFAF5O"
+      ]
+    },
+    {
+      "name": "This Week in Fintech",
+      "lang": "en",
+      "feed": "https://rss.buzzsprout.com/2596439.rss",
+      "spotify": "This Week in Fintech",
+      "spotify_ids": [
+        "6G0Alg9Z5mivf0pN0DrufY"
+      ]
+    },
+    {
+      "name": "Fintech Business Podcast",
+      "lang": "en",
+      "feed": "https://api.substack.com/feed/podcast/95427/s/20728.rss",
+      "spotify": "Fintech Business Podcast",
+      "spotify_ids": [
+        "6An3GxmfE2Zrrf0VP2KTFN"
+      ]
+    }
+  ],
+  "_feeds_note": "require_match: only list items that hit at least one topic (for broad outlets). require_latam: only list items that also mention LatAm (for global outlets).",
+  "feeds": [
+    {
+      "name": "Finsiders Brasil",
+      "region": "Brazil",
+      "url": "https://finsidersbrasil.com.br/feed/"
+    },
+    {
+      "name": "NeoFeed",
+      "region": "Brazil",
+      "url": "https://neofeed.com.br/feed/",
+      "require_match": true
+    },
+    {
+      "name": "Brazil Journal",
+      "region": "Brazil",
+      "url": "https://braziljournal.com/feed/",
+      "require_match": true
+    },
+    {
+      "name": "iupana",
+      "region": "LatAm",
+      "url": "https://iupana.com/feed/"
+    },
+    {
+      "name": "Contxto",
+      "region": "LatAm",
+      "url": "https://contxto.substack.com/feed"
+    },
+    {
+      "name": "LatamList",
+      "region": "LatAm",
+      "url": "https://latamlist.com/feed/",
+      "require_match": true
+    },
+    {
+      "name": "Bloomberg Línea",
+      "region": "LatAm",
+      "url": "https://news.google.com/rss/search?q=site:bloomberglinea.com+fintech&hl=es-419&gl=MX&ceid=MX:es-419"
+    },
+    {
+      "name": "Fintech Business Weekly",
+      "region": "Global",
+      "url": "https://fintechbusinessweekly.substack.com/feed"
+    },
+    {
+      "name": "Fintech Takes",
+      "region": "Global",
+      "url": "https://fintechtakes.com/feed"
+    },
+    {
+      "name": "Net Interest",
+      "region": "Global",
+      "url": "https://www.netinterest.co/feed"
+    },
+    {
+      "name": "Fintech News Singapore",
+      "region": "Asia",
+      "url": "https://fintechnews.sg/feed/",
+      "require_match": true
+    },
+    {
+      "name": "Inc42",
+      "region": "Asia",
+      "url": "https://inc42.com/feed/",
+      "require_match": true
+    },
+    {
+      "name": "R2 blog",
+      "region": "SME",
+      "url": "https://blog.r2.co/feed"
+    },
+    {
+      "name": "Sovos regulatory updates",
+      "region": "SME",
+      "url": "https://sovos.com/feed/",
+      "require_match": true,
+      "require_latam": true
+    },
+    {
+      "name": "PYMNTS SMBs",
+      "region": "SME",
+      "url": "https://www.pymnts.com/smbs/feed/",
+      "require_match": true
+    },
+    {
+      "name": "Tearsheet SMB Finance",
+      "region": "SME",
+      "url": "https://tearsheet.co/smb-finance/feed/"
+    },
+    {
+      "name": "Banco Central do Brasil",
+      "region": "Regulator",
+      "url": "https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/noticias"
+    },
+    {
+      "name": "BIS working papers",
+      "region": "Papers",
+      "url": "https://www.bis.org/doclist/wppubls.rss",
+      "require_match": true
+    }
+  ]
+}

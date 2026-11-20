@@ -1,0 +1,17 @@
+{
+  "_about": "LatAm fintech map: Julio's signals from sources he actually went through. Not rendered on the site yet (hosting to be decided). Additive only: new signals are appended under an update entry; existing ones change only with Julio's explicit OK.",
+  "snapshot": null,
+  "topics": [
+    "SME ERP",
+    "BFM · Business Financial Management",
+    "E-invoicing and tax compliance",
+    "Payments and collections",
+    "Retail POS",
+    "Embedded credit",
+    "Payments & Pix/UPI",
+    "Credit & neobanks",
+    "Open Finance & regulation",
+    "Stablecoins & crypto rails"
+  ],
+  "updates": []
+}

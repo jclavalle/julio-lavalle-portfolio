@@ -3,6 +3,7 @@
 
   spotify.py auth                          # one-time: approve in the browser, key saved to macOS Keychain
   spotify.py listened --since 2026-10-06   # episodes of the tracked shows, with listening progress
+  spotify.py listened --since 2026-11-13 --show "Fintech Takes" --show "Let's Money"   # other shows
 
 Uses Spotify's Authorization Code flow with PKCE (no client secret) and only the
 `user-read-playback-position` scope. The refresh token lives in the login Keychain under
@@ -93,37 +94,58 @@ def api(path, token):
 
 def find_show(name, token):
     res = api("/search?" + urllib.parse.urlencode({"q": name, "type": "show", "limit": 5, "market": "BR"}), token)
-    norm = lambda t: t.lower().replace("’", "'")
-    for s in res["shows"]["items"]:
-        if s and norm(s["name"]).startswith(norm(name)):
+    norm = lambda t: t.lower().replace("’", "'").strip()
+    items = [s for s in res["shows"]["items"] if s]
+    for s in items:  # exact name first, so "Fintech Talks" doesn't pick "Fintech Talks by Colombia Fintech"
+        if norm(s["name"]) == norm(name):
             return s
-    sys.exit(f"Show not found on Spotify: {name}")
+    for s in items:
+        if norm(s["name"]).startswith(norm(name)):
+            return s
+    return None
 
 
-def listened(since, until):
+def listened(since, until, shows=None):
     token = access_token()
     out = []
-    for label, name in SHOWS.items():
-        show = find_show(name, token)
-        offset = 0
-        while True:
-            page = api(f"/shows/{show['id']}/episodes?limit=50&offset={offset}&market=BR", token)
-            items = [e for e in page["items"] if e]
-            for e in items:
-                day = dt.date.fromisoformat(e["release_date"][:10])
-                if not (since <= day <= until):
-                    continue
-                rp = e.get("resume_point") or {}
-                pos, dur = rp.get("resume_position_ms", 0), e["duration_ms"]
-                share = 1.0 if rp.get("fully_played") else pos / dur if dur else 0
-                out.append({"show": label, "date": day.isoformat(), "title": e["name"],
-                            "spotify": e["external_urls"]["spotify"], "fully_played": bool(rp.get("fully_played")),
-                            "progress": round(share, 2), "listened": share >= LISTENED_SHARE,
-                            "group": "finished" if share >= LISTENED_SHARE else "partial" if share >= PARTIAL_SHARE else "not started"})
-            oldest = min((dt.date.fromisoformat(e["release_date"][:10]) for e in items), default=since)
-            if not page.get("next") or oldest < since:
-                break
-            offset += 50
+    for label, name in (shows or SHOWS).items():
+        # "name" is a show name to search for, or a list of Spotify show IDs (some shows exist several
+        # times on Spotify; progress is kept per copy, so check them all and keep the furthest listen)
+        if isinstance(name, list):
+            ids = name
+        else:
+            show = find_show(name, token)
+            if not show:
+                if shows is None:
+                    sys.exit(f"Show not found on Spotify: {name}")
+                print(f"WARN show not found on Spotify: {name}", file=sys.stderr)
+                continue
+            ids = [show["id"]]
+        best = {}
+        for sid in ids:
+            offset = 0
+            while True:
+                page = api(f"/shows/{sid}/episodes?limit=50&offset={offset}&market=BR", token)
+                items = [e for e in page["items"] if e]
+                for e in items:
+                    day = dt.date.fromisoformat(e["release_date"][:10])
+                    if not (since <= day <= until):
+                        continue
+                    rp = e.get("resume_point") or {}
+                    pos, dur = rp.get("resume_position_ms", 0), e["duration_ms"]
+                    share = 1.0 if rp.get("fully_played") else pos / dur if dur else 0
+                    row = {"show": label, "date": day.isoformat(), "title": e["name"],
+                           "spotify": e["external_urls"]["spotify"], "fully_played": bool(rp.get("fully_played")),
+                           "progress": round(share, 2), "listened": share >= LISTENED_SHARE,
+                           "group": "finished" if share >= LISTENED_SHARE else "partial" if share >= PARTIAL_SHARE else "not started"}
+                    key = (row["date"], row["title"].strip().lower())
+                    if key not in best or row["progress"] > best[key]["progress"]:
+                        best[key] = row
+                oldest = min((dt.date.fromisoformat(e["release_date"][:10]) for e in items), default=since)
+                if not page.get("next") or oldest < since:
+                    break
+                offset += 50
+        out.extend(best.values())
     out.sort(key=lambda x: (x["date"], x["show"]))
     return out
 
@@ -136,11 +158,20 @@ def main():
     p.add_argument("--since", type=dt.date.fromisoformat, required=True)
     p.add_argument("--until", type=dt.date.fromisoformat, default=dt.date.today())
     p.add_argument("--json", action="store_true")
+    p.add_argument("--show", action="append", metavar="NAME[=ID,ID...]",
+                   help="check this show instead of SHOWS (repeatable; used by the fintech map). "
+                        "Give Spotify show IDs after '=' when search can't find it or it exists several times")
     a = ap.parse_args()
     if a.cmd == "auth":
         auth()
         return
-    rows = listened(a.since, a.until)
+    custom = None
+    if a.show:
+        custom = {}
+        for s in a.show:
+            label, _, ids = s.partition("=")
+            custom[label] = [i.strip() for i in ids.split(",") if i.strip()] if ids else label
+    rows = listened(a.since, a.until, custom)
     if a.json:
         print(json.dumps(rows, indent=2, ensure_ascii=False))
         return

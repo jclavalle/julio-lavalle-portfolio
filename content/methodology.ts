@@ -34,10 +34,10 @@ export type Era = {
   e2: number;
 };
 
-export const SNAPSHOT = "Snapshot · 14 Nov 2026";
+export const SNAPSHOT = "Snapshot · 14 Dec 2026";
 
 // Month the map is current as of; used in the intro and the "Emerging" key.
-export const AS_OF = { long: "November 2026", short: "Nov 2026" };
+export const AS_OF = { long: "December 2026", short: "Dec 2026" };
 
 export const RINGS: Ring[] = [
   { name: "Judgment", label: "JUDGMENT", desc: "Humans own understanding, taste and accountability, including what agents write to memory." },
@@ -51,10 +51,10 @@ export const RINGS: Ring[] = [
 ];
 
 export const ERAS: Era[] = [
-  { a: -142, b: -118, lo: 0, hi: 2024, label: "CANON · ≤ 2023", e1: -145, e2: -115 },
-  { a: -111, b: -79, lo: 2024, hi: 2026, label: "2024 – 25", e1: -115, e2: -75 },
-  { a: -70, b: 90, lo: 2026, hi: 2026.835, label: "2026 · AGENTIC ENGINEERING", e1: -75, e2: 95 },
-  { a: 100, b: 140, lo: 2026.835, hi: 2100, label: "NOVEMBER 2026 SIGNALS", e1: 95, e2: 145 },
+  { a: -142, b: -121, lo: 0, hi: 2024, label: "CANON · ≤ 2023", e1: -145, e2: -118 },
+  { a: -114, b: -90, lo: 2024, hi: 2026, label: "2024 – 25", e1: -118, e2: -87 },
+  { a: -81, b: 98, lo: 2026, hi: 2026.918, label: "2026 · AGENTIC ENGINEERING", e1: -87, e2: 102 },
+  { a: 106, b: 141, lo: 2026.918, hi: 2100, label: "DECEMBER 2026 SIGNALS", e1: 102, e2: 145 },
 ];
 
 export const SIGNALS: Signal[] = [
@@ -810,5 +810,133 @@ export const SIGNALS: Signal[] = [
     when: "Nov 2026",
     note: "A video is a one-off; a pipeline is an application that keeps producing up-to-date versions on a schedule.",
     source: { type: "Podcast", cite: "The AI Daily Brief, 8 Nov 2026: Agentic Video Is Real and Here’s What You Should Try", url: "https://aidailybrief.ai/e/2026-11-08" },
+  },
+
+  // 14 Dec 2026 update
+  {
+    name: "Editing is the job — NLW",
+    ring: 1,
+    date: 2026.932,
+    status: "m",
+    when: "Dec 2026",
+    note: "AI can draft what you never could alone, but only your editing keeps it from being slop. Budget for it.",
+    source: { type: "Podcast", cite: "The AI Daily Brief, 6 Dec 2026: 15 Ways to Do More With AI Right Now", url: "https://aidailybrief.ai/e/2026-12-06" },
+  },
+  {
+    name: "A different model for a different mind — Alex Finn, NLW",
+    ring: 1,
+    date: 2026.888,
+    status: "m",
+    when: "Nov 2026",
+    note: "Claude and GPT often land on the same answer. Ask a model from another lab for a second opinion; different beats better.",
+    source: { type: "Podcast", cite: "The AI Daily Brief, 20 Nov 2026: Why You Should Try Gemini Neon (Even if You Love Fable)", url: "https://aidailybrief.ai/e/2026-11-20" },
+  },
+  {
+    name: "Audit long runs with a second model — Edwin Arbas, Jake Kozlowski",
+    ring: 4,
+    date: 2026.915,
+    status: "m",
+    when: "Nov 2026",
+    note: "On long tasks an agent can cling to rules it invented. Have another model check the work against the agreed spec.",
+    source: { type: "Podcast", cite: "The AI Daily Brief, 30 Nov 2026: AI Acceleration Controversies", url: "https://aidailybrief.ai/e/2026-11-30" },
+  },
+  {
+    name: "The swap test — Satya Nadella",
+    ring: 4,
+    date: 2026.951,
+    status: "m",
+    when: "Dec 2026",
+    note: "If you can swap any model in and still hill-climb on your evals, your moat is the evals, context and loops.",
+    source: { type: "Podcast", cite: "The AI Daily Brief, 13 Dec 2026: The AI Gap Is Becoming a Chasm", url: "https://aidailybrief.ai/e/2026-12-13" },
+  },
+  {
+    name: "Butler vs gardener agents — Nicholas Cherrier",
+    ring: 5,
+    date: 2026.912,
+    status: "m",
+    when: "Nov 2026",
+    note: "A butler serves one person; a gardener tends a shared space. Shared tools need an owner, review and one source of truth.",
+    source: { type: "Podcast", cite: "The AI Daily Brief, 29 Nov 2026: The Personal Software People Are Actually Building With AI", url: "https://aidailybrief.ai/e/2026-11-29" },
+  },
+  {
+    name: "Interoperable context — NVIDIA, Microsoft, OpenAI, Notion",
+    ring: 5,
+    date: 2026.937,
+    status: "m",
+    when: "Dec 2026",
+    note: "Context files and skills should travel between agents. At Notion, agents now write more data than people.",
+    source: { type: "Podcast", cite: "The AI Daily Brief, 8 Dec 2026: Apparently Anthropic Just Solved Math", url: "https://aidailybrief.ai/e/2026-12-08" },
+  },
+  {
+    name: "Not every step needs an LLM — Chris Scott, Satya Nadella",
+    ring: 6,
+    date: 2026.913,
+    status: "m",
+    when: "Nov 2026",
+    note: "A CRM died because each step waited 45 seconds on the model. Use plain code or a classifier, call the LLM when it pays.",
+    source: { type: "Podcast", cite: "The AI Daily Brief, 29 Nov 2026: The Personal Software People Are Actually Building With AI", url: "https://aidailybrief.ai/e/2026-11-29" },
+  },
+  {
+    name: "Prototype on the frontier, ship on tuned open weights — Unilever, Amazon Ergo",
+    ring: 6,
+    date: 2026.95,
+    status: "m",
+    when: "Dec 2026",
+    note: "Build the benchmark and traces with a frontier model, then tune an open model you control. Same result, less cost.",
+    source: { type: "Podcast", cite: "The AI Daily Brief, 13 Dec 2026: The AI Gap Is Becoming a Chasm", url: "https://aidailybrief.ai/e/2026-12-13" },
+  },
+  {
+    name: "Building it yourself moves the bill — Curative",
+    ring: 6,
+    date: 2026.911,
+    status: "m",
+    when: "Nov 2026",
+    note: "Cutting a $600k Salesforce contract came with a ~600% bigger Anthropic bill, plus maintenance.",
+    source: { type: "Podcast", cite: "The AI Daily Brief, 29 Nov 2026: The Personal Software People Are Actually Building With AI", url: "https://aidailybrief.ai/e/2026-11-29" },
+  },
+  {
+    name: "An angry message became an order — NLW’s $2,000",
+    ring: 6,
+    date: 2026.952,
+    status: "m",
+    when: "Dec 2026",
+    note: "An agent read frustration as “never stop” and spent $1,500 on unneeded work. Cost control is now a management job.",
+    source: { type: "Podcast", cite: "The AI Daily Brief, 13 Dec 2026: The AI Gap Is Becoming a Chasm", url: "https://aidailybrief.ai/e/2026-12-13" },
+  },
+  {
+    name: "Agents query far more than they buy — Stripe, headphones.com, Shopify",
+    ring: 7,
+    date: 2026.918,
+    status: "m",
+    when: "Dec 2026",
+    note: "One store’s agent discount server took 50,000 hits for one sale. Design for agents discovering you, not only buying.",
+    source: { type: "Podcast", cite: "The AI Daily Brief, 1 Dec 2026: OpenAI Says the Future Must Stay in Human Hands", url: "https://aidailybrief.ai/e/2026-12-01" },
+  },
+  {
+    name: "A gain anywhere becomes a gain everywhere — NLW",
+    ring: 8,
+    date: 2026.953,
+    status: "m",
+    when: "Dec 2026",
+    note: "Leading orgs spread what works so wins compound. Average ones stall under slop, security and token costs.",
+    source: { type: "Podcast", cite: "The AI Daily Brief, 13 Dec 2026: The AI Gap Is Becoming a Chasm", url: "https://aidailybrief.ai/e/2026-12-13" },
+  },
+  {
+    name: "Run a context audit — NLW",
+    ring: 8,
+    date: 2026.933,
+    status: "m",
+    when: "Dec 2026",
+    note: "Ask your agent what it actually knows about you. Compaction and harness switches quietly lose context.",
+    source: { type: "Podcast", cite: "The AI Daily Brief, 6 Dec 2026: 15 Ways to Do More With AI Right Now", url: "https://aidailybrief.ai/e/2026-12-06" },
+  },
+  {
+    name: "Capabilities can be withdrawn — Anthropic crypto safeguards, NSA",
+    ring: 8,
+    date: 2026.94,
+    status: "m",
+    when: "Dec 2026",
+    note: "Tools quietly stopped doing some research on government request. Keep an open-model fallback for work you depend on.",
+    source: { type: "Podcast", cite: "The AI Daily Brief, 9 Dec 2026: The Quiet Nationalization of AI", url: "https://aidailybrief.ai/e/2026-12-09" },
   },
 ];

@@ -81,6 +81,13 @@ export function initMethodology(root: HTMLElement): () => void {
     const text = el("text", { class: "band-t" }, band);
     const tp = el("textPath", { href: `#era${i}`, startOffset: "50%", "text-anchor": "middle" }, text);
     tp.textContent = e.label;
+    // Shrink a label that is longer than its era's arc, so narrow wedges don't clip it.
+    const room = (252 * (e.e2 - e.e1 - 4) * Math.PI) / 180 - 6;
+    const len = (text as SVGTextElement).getComputedTextLength();
+    if (len > room) {
+      const size = parseFloat(getComputedStyle(text).fontSize);
+      text.setAttribute("style", `font-size: ${((size * room) / len).toFixed(2)}px`);
+    }
   });
 
   [ERAS[0].e1, ...ERAS.map((e) => e.e2)].forEach((t) => {

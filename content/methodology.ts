@@ -51,8 +51,8 @@ export const RINGS: Ring[] = [
 ];
 
 export const ERAS: Era[] = [
-  { a: -142, b: -121, lo: 0, hi: 2024, label: "CANON · ≤ 2023", e1: -145, e2: -118 },
-  { a: -114, b: -90, lo: 2024, hi: 2026, label: "2024 – 25", e1: -118, e2: -87 },
+  { a: -142, b: -115, lo: 0, hi: 2024, label: "CANON · ≤ 2023", e1: -145, e2: -112 },
+  { a: -108, b: -90, lo: 2024, hi: 2026, label: "2024 – 25", e1: -112, e2: -87 },
   { a: -81, b: 98, lo: 2026, hi: 2026.918, label: "2026 · AGENTIC ENGINEERING", e1: -87, e2: 102 },
   { a: 106, b: 141, lo: 2026.918, hi: 2100, label: "DECEMBER 2026 SIGNALS", e1: 102, e2: 145 },
 ];
